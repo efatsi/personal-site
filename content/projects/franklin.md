@@ -7,4 +7,5 @@ tags: [Django, Payroll, Web3]
 links:
   - label: "Site"
     url: https://www.hellofranklin.co
+image: /projects/franklin.webp
 ---

@@ -13,7 +13,7 @@ npm start       # serve the production build
 
 ## Where things are
 
-- `src/lib/site.ts`: your name, site description and header links
+- `src/lib/site.ts`: site name, description and header links
 - `src/app/<section>/page.tsx`: content for each page
 - `content/projects/`: one Markdown file per project
 - `src/app/contact/`: contact form and its Server Action
@@ -27,6 +27,9 @@ Each file in `content/projects/` is a project. The fields at the top are:
 
 - `title`, `section` (`work` or `hacking`) and `summary`: required
 - `client`, `year`, `tags`, `links`: optional
+- `image`: optional, the combined picture shown in the list. Put it in
+  `public/projects/` at 1440 × 960 and give its path, such as `/projects/name.webp`
+- `screenshots`: optional list of `src` and `alt`, shown on the project's own page
 - `featured: true`: optional, lists the project first
 
 Projects are sorted newest first, with undated ones last. Add Markdown below the

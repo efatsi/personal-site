@@ -9,4 +9,5 @@ links:
     url: https://shorterorder.com
   - label: "Article"
     url: https://www.viget.com/articles/shorter-order-an-internal-project-resurrected/
+image: /projects/shorter-order.webp
 ---

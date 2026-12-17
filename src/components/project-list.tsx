@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { getProjects, type Section } from "@/lib/projects";
+import { ProjectImage } from "./project-image";
 import { ProjectLinks } from "./project-links";
 
 export function ProjectList({ section }: { section: Section }) {
   return (
     <ul className="divide-y divide-gray-800 border-t border-gray-700 text-sm">
-      {getProjects(section).map((project) => (
-        <li key={project.slug} className="grid gap-x-6 gap-y-2 py-4 sm:grid-cols-[14rem_1fr]">
+      {getProjects(section).map((project, index) => (
+        <li
+          key={project.slug}
+          className={`grid gap-x-6 gap-y-2 py-4 ${project.image ? "sm:grid-cols-[11rem_1fr_16rem]" : "sm:grid-cols-[11rem_1fr]"}`}
+        >
           <div>
             <h2 className="font-medium text-white">
               {project.body ? (
@@ -35,6 +39,16 @@ export function ProjectList({ section }: { section: Section }) {
               <ProjectLinks project={project} />
             </div>
           </div>
+          {project.image && (
+            <div className="max-sm:order-first max-sm:mb-2">
+              <ProjectImage
+                image={project.image}
+                alt=""
+                sizes="(min-width: 640px) 16rem, 100vw"
+                eager={index < 3}
+              />
+            </div>
+          )}
         </li>
       ))}
     </ul>

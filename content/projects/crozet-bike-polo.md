@@ -9,6 +9,7 @@ links:
     url: https://crozetbikepolo.com
   - label: "Code"
     url: https://github.com/efatsi/polo
+image: /projects/crozet-bike-polo.webp
 ---
 
 Pickup games get organized over a long email thread. This site reads the thread so you don’t have to.

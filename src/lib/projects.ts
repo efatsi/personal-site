@@ -2,7 +2,19 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { imageSize } from "image-size";
 import { z } from "zod";
+
+/** A path under public/. Fails if the file is missing, and reads its dimensions for next/image. */
+const imageSchema = z.string().startsWith("/").transform((src, context) => {
+  try {
+    const { width, height } = imageSize(fs.readFileSync(path.join(process.cwd(), "public", src)));
+    return { src, width, height };
+  } catch {
+    context.addIssue(`Could not read public${src}`);
+    return z.NEVER;
+  }
+});
 
 const projectSchema = z.strictObject({
   title: z.string().min(1),
@@ -15,9 +27,14 @@ const projectSchema = z.strictObject({
   /** Lists the project above the rest. */
   featured: z.boolean().default(false),
   tags: z.array(z.string()).default([]),
+  /** Combined image, shown in the project list. */
+  image: imageSchema.optional(),
+  /** Shown full size on the project's own page. */
+  screenshots: z.array(z.strictObject({ src: imageSchema, alt: z.string().min(1) })).default([]),
   links: z.array(z.strictObject({ label: z.string(), url: z.url() })).default([]),
 });
 
+export type ProjectImage = z.infer<typeof imageSchema>;
 export type Section = z.infer<typeof projectSchema>["section"];
 export type Project = z.infer<typeof projectSchema> & {
   slug: string;

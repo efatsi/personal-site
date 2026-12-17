@@ -7,4 +7,5 @@ tags: [Rails, AI, Healthcare]
 links:
   - label: "Site"
     url: https://medsafely.com
+image: /projects/medsafely.webp
 ---
