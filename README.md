@@ -15,10 +15,23 @@ npm start       # serve the production build
 
 - `src/lib/site.ts`: your name, site description and header links
 - `src/app/<section>/page.tsx`: content for each page
+- `content/projects/`: one Markdown file per project
 - `src/app/contact/`: contact form and its Server Action
 - `src/lib/email.ts`: email delivery through Resend
 - `src/app/globals.css`: colors and base styles
 - `src/app/favicon.ico`: still the Next.js default
+
+## Projects
+
+Each file in `content/projects/` is a project. The fields at the top are:
+
+- `title`, `section` (`work` or `hacking`) and `summary`: required
+- `client`, `year`, `tags`, `links`: optional
+- `featured: true`: optional, lists the project first
+
+Projects are sorted newest first, with undated ones last. Add Markdown below the
+fields and the project also gets its own page, such as `/work/trackpacer`. A
+missing or misspelled field fails the build with the file's name.
 
 ## Contact form
 

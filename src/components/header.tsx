@@ -23,8 +23,10 @@ export function Header() {
               )}
               <Link
                 href={href}
-                aria-current={pathname === href ? "page" : undefined}
-                className="underline-offset-4 hover:underline aria-[current=page]:underline"
+                aria-current={
+                  pathname === href ? "page" : pathname.startsWith(`${href}/`) ? "true" : undefined
+                }
+                className="underline-offset-4 hover:underline aria-[current]:underline"
               >
                 {label}
               </Link>

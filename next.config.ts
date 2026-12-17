@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Project pages read these files on the server.
+  outputFileTracingIncludes: { "/*": ["./content/**/*"] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

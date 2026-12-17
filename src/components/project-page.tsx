@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Markdown from "react-markdown";
+import { getProjectPage, type Section } from "@/lib/projects";
+import { Page } from "./page";
+import { ProjectLinks } from "./project-links";
+
+export function ProjectPage({ section, slug }: { section: Section; slug: string }) {
+  const project = getProjectPage(section, slug);
+  if (!project) notFound();
+
+  const details = [project.client, project.year, ...project.tags].filter(Boolean).join(", ");
+
+  return (
+    <Page title={project.title}>
+      {details && <p className="text-sm text-gray-400">{details}</p>}
+      <Markdown
+        components={{
+          h2: ({ children }) => <h2 className="pt-2 text-xl text-foreground">{children}</h2>,
+          ul: ({ children }) => (
+            <ul className="max-w-prose list-disc space-y-2 pl-5">{children}</ul>
+          ),
+          strong: ({ children }) => (
+            <strong className="font-semibold text-foreground">{children}</strong>
+          ),
+          a: ({ href, children }) => (
+            <a href={href} className="text-link hover:underline">
+              {children}
+            </a>
+          ),
+        }}
+      >
+        {project.body}
+      </Markdown>
+      <ProjectLinks project={project} />
+      <p className="pt-4">
+        <Link href={`/${section}`} className="text-link hover:underline">
+          ← All {section} projects
+        </Link>
+      </p>
+    </Page>
+  );
+}
