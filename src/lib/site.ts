@@ -1,7 +1,7 @@
-/** Site-wide details. Edit these first. */
+/** Site-wide details. */
 export const site = {
-  name: "Your Name",
-  description: "Personal website of Your Name.",
+  name: "Elias Fatsi",
+  description: "Personal website of Elias Fatsi.",
 };
 
 export const navItems = [
