@@ -1,6 +1,6 @@
 ---
 title: "Chicken Coop Door"
-section: work
+section: hacking
 summary: "A light in the house that says whether the chicken coop is open, closed, or not answering."
 year: 2026
 tags: [Hardware, Arduino, MCP]
