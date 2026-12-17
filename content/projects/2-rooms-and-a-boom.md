@@ -4,11 +4,11 @@ section: hacking
 summary: "An online version of the hidden-role party game, with lobbies, card sharing and leader votes happening live."
 year: 2020
 tags: [Rails]
-image: /projects/2-rooms-and-a-boom.webp
+image: 2-rooms-and-a-boom.webp
 screenshots:
-  - src: /projects/2-rooms-and-a-boom-game.webp
+  - src: 2-rooms-and-a-boom-game.webp
     alt: A round in progress, with the timer, your role card, the actions you can take, and another player’s revealed card over a pixel-art map.
-  - src: /projects/2-rooms-and-a-boom-home.webp
+  - src: 2-rooms-and-a-boom-home.webp
     alt: The home screen, with buttons to create or join a lobby.
 ---
 

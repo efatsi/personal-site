@@ -2,16 +2,18 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import { imageSize } from "image-size";
+import type { StaticImageData } from "next/image";
 import { z } from "zod";
 
-/** A path under public/. Fails if the file is missing, and reads its dimensions for next/image. */
-const imageSchema = z.string().startsWith("/").transform((src, context) => {
+/**
+ * A file in content/projects/images/. Importing it gives next/image the dimensions, and a
+ * fingerprinted URL so an updated image is never served stale.
+ */
+const imageSchema = z.string().transform(async (file, context): Promise<StaticImageData> => {
   try {
-    const { width, height } = imageSize(fs.readFileSync(path.join(process.cwd(), "public", src)));
-    return { src, width, height };
+    return (await import(`../../content/projects/images/${file}`)).default;
   } catch {
-    context.addIssue(`Could not read public${src}`);
+    context.addIssue(`Could not load content/projects/images/${file}`);
     return z.NEVER;
   }
 });
@@ -34,7 +36,6 @@ const projectSchema = z.strictObject({
   links: z.array(z.strictObject({ label: z.string(), url: z.url() })).default([]),
 });
 
-export type ProjectImage = z.infer<typeof imageSchema>;
 export type Section = z.infer<typeof projectSchema>["section"];
 export type Project = z.infer<typeof projectSchema> & {
   slug: string;
@@ -44,9 +45,9 @@ export type Project = z.infer<typeof projectSchema> & {
 
 const directory = path.join(process.cwd(), "content/projects");
 
-function readProject(file: string): Project {
+async function readProject(file: string): Promise<Project> {
   const { data, content } = matter(fs.readFileSync(path.join(directory, file), "utf8"));
-  const result = projectSchema.safeParse(data);
+  const result = await projectSchema.safeParseAsync(data);
   if (!result.success) {
     throw new Error(`content/projects/${file}:\n${z.prettifyError(result.error)}`);
   }
@@ -54,11 +55,11 @@ function readProject(file: string): Project {
 }
 
 /** Featured first, then newest, with undated projects last. */
-export function getProjects(section: Section): Project[] {
-  return fs
-    .readdirSync(directory)
-    .filter((file) => file.endsWith(".md"))
-    .map(readProject)
+export async function getProjects(section: Section): Promise<Project[]> {
+  const files = fs.readdirSync(directory).filter((file) => file.endsWith(".md"));
+  const projects = await Promise.all(files.map(readProject));
+
+  return projects
     .filter((project) => project.section === section)
     .sort(
       (a, b) =>
@@ -68,12 +69,15 @@ export function getProjects(section: Section): Project[] {
     );
 }
 
-export function getProjectPage(section: Section, slug: string): Project | undefined {
-  return getProjects(section).find((project) => project.slug === slug && project.body);
+export async function getProjectPage(
+  section: Section,
+  slug: string,
+): Promise<Project | undefined> {
+  return (await getProjects(section)).find((project) => project.slug === slug && project.body);
 }
 
-export function getProjectParams(section: Section): { slug: string }[] {
-  const params = getProjects(section)
+export async function getProjectParams(section: Section): Promise<{ slug: string }[]> {
+  const params = (await getProjects(section))
     .filter((project) => project.body)
     .map(({ slug }) => ({ slug }));
   // Next.js needs at least one path to prerender; this one renders as a 404.

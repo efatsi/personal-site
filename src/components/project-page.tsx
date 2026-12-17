@@ -6,8 +6,8 @@ import { Page } from "./page";
 import { ProjectImage } from "./project-image";
 import { ProjectLinks } from "./project-links";
 
-export function ProjectPage({ section, slug }: { section: Section; slug: string }) {
-  const project = getProjectPage(section, slug);
+export async function ProjectPage({ section, slug }: { section: Section; slug: string }) {
+  const project = await getProjectPage(section, slug);
   if (!project) notFound();
 
   const details = [project.client, project.year, ...project.tags].filter(Boolean).join(", ");
@@ -41,8 +41,14 @@ export function ProjectPage({ section, slug }: { section: Section; slug: string 
       >
         {project.body}
       </Markdown>
-      {project.screenshots.map(({ src, alt }) => (
-        <ProjectImage key={src.src} image={src} alt={alt} sizes="(min-width: 900px) 860px, 100vw" />
+      {project.screenshots.map(({ src, alt }, index) => (
+        <ProjectImage
+          key={src.src}
+          image={src}
+          alt={alt}
+          sizes="(min-width: 900px) 860px, 100vw"
+          eager={index === 0}
+        />
       ))}
       <ProjectLinks project={project} />
       <p className="pt-4">

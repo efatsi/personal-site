@@ -1,14 +1,11 @@
-import Image from "next/image";
-import type { ProjectImage as ImageData } from "@/lib/projects";
+import Image, { type StaticImageData } from "next/image";
 
-type Props = { image: ImageData; alt: string; sizes: string; eager?: boolean };
+type Props = { image: StaticImageData; alt: string; sizes: string; eager?: boolean };
 
 export function ProjectImage({ image, alt, sizes, eager }: Props) {
   return (
     <Image
-      src={image.src}
-      width={image.width}
-      height={image.height}
+      src={image}
       alt={alt}
       sizes={sizes}
       loading={eager ? "eager" : "lazy"}

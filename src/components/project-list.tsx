@@ -3,10 +3,12 @@ import { getProjects, type Section } from "@/lib/projects";
 import { ProjectImage } from "./project-image";
 import { ProjectLinks } from "./project-links";
 
-export function ProjectList({ section }: { section: Section }) {
+export async function ProjectList({ section }: { section: Section }) {
+  const projects = await getProjects(section);
+
   return (
     <ul className="divide-y divide-gray-800 border-t border-gray-700 text-sm">
-      {getProjects(section).map((project, index) => (
+      {projects.map((project, index) => (
         <li
           key={project.slug}
           className={`grid gap-x-6 gap-y-2 py-4 ${project.image ? "sm:grid-cols-[11rem_1fr_16rem]" : "sm:grid-cols-[11rem_1fr]"}`}

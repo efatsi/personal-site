@@ -8,5 +8,5 @@ tags: [Rails]
 links:
   - label: "Play Thrice"
     url: https://thricegame.com
-image: /projects/geeks-who-drink.webp
+image: geeks-who-drink.webp
 ---

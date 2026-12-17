@@ -28,7 +28,7 @@ Each file in `content/projects/` is a project. The fields at the top are:
 - `title`, `section` (`work` or `hacking`) and `summary`: required
 - `client`, `year`, `tags`, `links`: optional
 - `image`: optional, the combined picture shown in the list. Put it in
-  `public/projects/` at 1440 × 960 and give its path, such as `/projects/name.webp`
+  `content/projects/images/` at 1440 × 960 and give its filename, such as `name.webp`
 - `screenshots`: optional list of `src` and `alt`, shown on the project's own page
 - `featured: true`: optional, lists the project first
 
